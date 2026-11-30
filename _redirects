@@ -1,1 +1,9 @@
 https://www.depoimentoespecial.com.br/* https://depoimentoespecial.com.br/:splat 301
+/feed /blog/feed.xml 301
+/feed/ /blog/feed.xml 301
+/home / 301
+/home/ / 301
+/comments/feed / 301
+/comments/feed/ / 301
+/_fila/* /blog/ 301
+/author/* /quem-sou/ 301
