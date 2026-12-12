@@ -15,8 +15,8 @@ jobs:
         run: |
           import urllib.request, sys, os
           SITES = {
-            "https://depoimentoespecial.com.br/": ["Perito em Psicologia Forense", "wa.me/5512997402674"],
-            "https://estudopsicossocial.com.br/": ["Perito em Psicologia Forense", "wa.me/5512997402674"],
+            "https://depoimentoespecial.com.br/": ["Perito em Psicologia Forense", "wa.me/5511920882893"],
+            "https://estudopsicossocial.com.br/": ["Perito em Psicologia Forense", "wa.me/5511920882893"],
             "https://robisonsouza.com.br/": ["Robison"],
             "https://peritoempsicologiaforense.com.br/": ["Robison"],
           }
