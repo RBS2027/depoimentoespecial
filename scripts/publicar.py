@@ -57,6 +57,7 @@ if src is None:
 
 html = open(src+"index.html", encoding="utf-8").read()
 html = html.replace("{{DATA}}", data_ext).replace("{{DATA_ISO}}", data_iso)
+if '<!-- siga-ig -->' not in html and '<!-- rede-2027 -->' in html: html = html.replace('<!-- rede-2027 -->', '<p class="siga-ig"><!-- siga-ig -->Este tema também está em vídeo no Instagram <a href="https://www.instagram.com/robison.psicologo/" rel="noopener">@robison.psicologo</a>, com uma explicação nova por dia.</p>\n\n' + '<!-- rede-2027 -->', 1)
 dst = f"blog/{slug}"
 os.makedirs(dst, exist_ok=True)
 open(dst+"/index.html","w",encoding="utf-8").write(html)
