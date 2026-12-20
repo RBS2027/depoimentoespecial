@@ -21,7 +21,7 @@ _sys.excepthook = _erro_claro
 from datetime import datetime, timezone, timedelta
 
 DOM = "https://depoimentoespecial.com.br"
-BASE = ["/", "/o-que-e-depoimento-especial/", "/assistente-tecnico/", "/escuta-especializada/", "/glossario/",
+BASE = ["/", "/videos/", "/o-que-e-depoimento-especial/", "/assistente-tecnico/", "/escuta-especializada/", "/glossario/",
         "/analise-de-entrevista-forense/", "/consultoria/", "/politica-de-privacidade/", "/perguntas-frequentes/",
         "/preciso-de-assistente-tecnico/", "/livro/", "/blog/", "/quem-sou/", "/contato/", "/quanto-custa-assistente-tecnico/"]
 MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho",
