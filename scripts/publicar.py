@@ -1,3 +1,5 @@
+import atexit as _ae27, subprocess as _sp27, sys as _sy27
+_ae27.register(lambda: _sp27.run([_sy27.executable, 'scripts/redes27.py'], check=False))  # amarração com as redes (21/12/2026)
 import re
 # liga entre si os artigos da série já publicados (nunca cria link quebrado)
 import subprocess as _sp, sys as _sy
