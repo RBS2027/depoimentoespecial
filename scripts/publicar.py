@@ -29,6 +29,13 @@ BASE = ["/", "/videos/", "/o-que-e-depoimento-especial/", "/assistente-tecnico/"
 MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho",
          "agosto","setembro","outubro","novembro","dezembro"]
 
+import sys, os
+sys.path.insert(0, 'scripts')
+import qualidade_texto as _qt  # trava de qualidade (28/12/2026)
+def _bom(pasta):
+    _p = _qt.checar(open(os.path.join(pasta, 'index.html'), encoding='utf-8').read())
+    if _p: print('::warning title=ARTIGO SEGURADO::' + pasta + ': ' + ' ; '.join(_p))
+    return not _p
 fila = sorted(glob.glob("_fila/*/"))
 if not fila:
     print("Fila vazia — nada a publicar.")
@@ -51,11 +58,12 @@ for cand in fila:
     if m["slug"] in ja:
         shutil.rmtree(cand)  # já publicado: limpa e segue
         continue
+    if not _bom(cand): continue
     src, meta, slug = cand, m, m["slug"]
     break
 if src is None:
     print("Fila sem itens inéditos — nada a publicar.")
-    raise SystemExit(0)
+    raise SystemExit(1 if glob.glob("_fila/*/") else 0)
 
 html = open(src+"index.html", encoding="utf-8").read()
 html = html.replace("{{DATA}}", data_ext).replace("{{DATA_ISO}}", data_iso)
