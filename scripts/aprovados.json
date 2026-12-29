@@ -14,6 +14,11 @@
 "leitor": "leitor 2-F9",
 "marca": "5cf95f94e2e9e0f6"
 },
+"contradicoes-entre-o-relato-na-delegacia-e-o-depoimento-especial-o-que": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "14d9e10d10e0d371"
+},
 "defesa-so-teve-acesso-a-gravacao-do-depoimento-especial-depois-da-audi": {
 "data": "2026-12-29",
 "leitor": "leitor 2-F10",
@@ -23,6 +28,21 @@
 "data": "2026-12-29",
 "leitor": "leitor 2-F9",
 "marca": "af62ec1490c6251a"
+},
+"depoimento-especial-de-adolescente-autonomia-sugestionabilidade-e-quan": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "4d8108af2a8d6fc7"
+},
+"depoimento-especial-de-crianca-com-deficiencia-intelectual-ou-autismo": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "ac14b3d6937e02bf"
+},
+"depoimento-especial-de-crianca-na-primeira-infancia-3-a-6-anos-limites": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "f2dd0e275cc6442f"
 },
 "depoimento-especial-e-alegacao-de-alienacao-parental-como-a-analise-da": {
 "data": "2026-12-29",
@@ -54,10 +74,20 @@
 "leitor": "leitor 2-F10",
 "marca": "1ce43129b5582bf0"
 },
+"depoimento-especial-e-uniao-estavel-quando-filhos-comuns-estao-envolvi": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "89f2da8ee9f199b3"
+},
 "depoimento-especial-em-apelacao-como-demonstrar-ao-tribunal-o-vicio-na": {
 "data": "2026-12-29",
 "leitor": "leitor 2-F10",
 "marca": "bc6bead4245e7507"
+},
+"depoimento-especial-em-vara-de-familia-cpc-art-699-quando-a-alegacao-d": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "199ab52ce13bf977"
 },
 "depoimento-especial-nas-alegacoes-finais-como-estruturar-a-argumentaca": {
 "data": "2026-12-29",
@@ -68,6 +98,21 @@
 "data": "2026-12-29",
 "leitor": "leitor 2-F10",
 "marca": "2fb2bd7952c09712"
+},
+"depoimento-especial-sem-gravacao-ou-com-midia-perdida-consequencias-ju": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "2a00bfabe3c31c8f"
+},
+"depoimento-especial-vicios-formais-na-gravacao-que-podem-ser-contestad": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "cc8db1109218dfc0"
+},
+"escuta-especializada-e-depoimento-especial-por-que-a-confusao-entre-os": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "72b1b4c70d6525e6"
 },
 "falsas-memorias-em-criancas-como-entrevistas-repetidas-criam-lembranca": {
 "data": "2026-12-29",
@@ -84,10 +129,20 @@
 "leitor": "leitor 2-F9",
 "marca": "78b292ae8f864b0c"
 },
+"perguntas-complementares-no-depoimento-especial-como-o-advogado-deve-f": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "494babfddd87cc47"
+},
 "perguntas-fechadas-no-depoimento-especial-como-elas-alteram-o-relato-d": {
 "data": "2026-12-29",
 "leitor": "leitor 2-F9",
 "marca": "ac388dcddd0bcdaf"
+},
+"protocolo-nichd-no-depoimento-especial-fases-fundamento-cientifico-e-p": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "5cf5639be1fb4d26"
 },
 "quesitos-ao-psicologo-do-juizo-antes-do-depoimento-especial-o-que-perg": {
 "data": "2026-12-29",
@@ -118,5 +173,10 @@
 "data": "2026-12-29",
 "leitor": "leitor 2-F9",
 "marca": "a3185756bb2758df"
+},
+"transcricao-e-gravacao-do-depoimento-especial-por-que-a-midia-e-a-prov": {
+"data": "2026-12-29",
+"leitor": "leitor 2-F11",
+"marca": "b5a48ba8816e3b2f"
 }
 }
