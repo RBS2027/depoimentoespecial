@@ -33,7 +33,7 @@ import sys, os
 sys.path.insert(0, 'scripts')
 import qualidade_texto as _qt  # trava de qualidade (28/12/2026)
 def _bom(pasta):
-    _p = _qt.checar(open(os.path.join(pasta, 'index.html'), encoding='utf-8').read())
+    _p = _qt.liberado(os.path.basename(pasta.rstrip('/')), open(os.path.join(pasta, 'index.html'), encoding='utf-8').read())
     if _p: print('::warning title=ARTIGO SEGURADO::' + pasta + ': ' + ' ; '.join(_p))
     return not _p
 fila = sorted(glob.glob("_fila/*/"))

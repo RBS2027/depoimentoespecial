@@ -485,3 +485,6 @@ footer.site .rd27-card span .rd27-nota{display:block;font-family:'Montserrat',Ar
 @media(max-width:700px){.badges .badge{letter-spacing:.02em!important;padding-left:.75rem!important;padding-right:.75rem!important;white-space:nowrap}}
 
 figure.diagrama{margin:1.6rem 0 2rem;padding:0}figure.diagrama svg{display:block;border:1px solid rgba(0,0,0,.14);border-radius:18px;background:#fff;max-width:100%;height:auto}figure.diagrama figcaption{font-size:.88rem;opacity:.8;margin-top:.5rem;text-align:center}
+
+/* tabela larga rola no celular em vez de ser cortada (29/12/2026) */
+@media(max-width:900px){article.prose table,article.prosa table,.prosa table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
