@@ -50,7 +50,20 @@ def classifica(A):
     for s, *_ in TEMAS:
         if 0 < len(G[s]) < 4: G[RESTO[0]] += G[s]; G[s] = []
     return {s: sorted(v, key=lambda a: (a['data'], a['h1']), reverse=True) for s, v in G.items() if v}
+def data_da_pagina(slug):
+    m = re.search(r'"dateModified": ?"(\d{4}-\d{2}-\d{2})', open(f'{slug}/index.html', encoding='utf-8').read())
+    return m.group(1) if m else HOJE
+def preserva(slug, desc, corpo):
+    """Página que já existe: mantém a descrição revisada à mão e só muda a data quando a lista de artigos muda
+    (o Google orienta a não trocar a data sem mudança real de conteúdo; 29/12/2026)."""
+    f = slug.strip('/') + '/index.html'
+    if not os.path.exists(f): return desc, HOJE
+    v = open(f, encoding='utf-8').read(); i = v.find('<article'); v2 = v[i:v.find('</article>', i)]
+    d = re.search(r'<meta name="description" content="([^"]*)"', v); dm = re.search(r'"dateModified": ?"(\d{4}-\d{2}-\d{2})', v)
+    links = lambda x: set(re.findall(r'<h3><a href="([^"]+)"', x))
+    return (html.unescape(d.group(1)) if d and d.group(1).strip() else desc), (dm.group(1) if dm and links(v2) == links(corpo) else HOJE)
 def pagina(modelo, slug, titulo, h1, desc, corpo, trilha):
+    desc, data = preserva(slug, desc, corpo)
     url = f'https://{DOM}/{slug}/'; t = modelo; e = html.escape
     t = re.sub(r'<title>.*?</title>', f'<title>{e(titulo)}</title>', t, count=1, flags=re.S)
     for sel in ('name="description"', 'property="og:description"', 'name="twitter:description"'): t = re.sub(r'(<meta %s content=")[^"]*(")' % sel, lambda m: m.group(1) + e(desc) + m.group(2), t, count=1)
@@ -58,7 +71,7 @@ def pagina(modelo, slug, titulo, h1, desc, corpo, trilha):
     t = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), t, count=1)
     t = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), t, count=1)
     t = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*', '', t)
-    lds = [json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc, "url": url, "inLanguage": "pt-BR", "dateModified": HOJE}, ensure_ascii=False),
+    lds = [json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc, "url": url, "inLanguage": "pt-BR", "dateModified": data}, ensure_ascii=False),
            json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": f'https://{DOM}{u}'} for i, (n, u) in enumerate(trilha)]}, ensure_ascii=False)]
     t = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>\s*', '', t, flags=re.S)
     t = t.replace('</head>', ''.join(f'<script type="application/ld+json">{x}</script>\n' for x in lds) + '</head>', 1)
@@ -115,7 +128,7 @@ def main():
         outros = ' · '.join(f'<a href="/temas/{x}/">{e(NOME[x][0])}</a>' for x in G if x != s)
         corpo = (f'<p>{e(intro)} Os artigos estão listados do mais recente para o mais antigo.</p>\n{cards}\n'
                  f'<h2 id="outros-temas">Outros temas</h2>\n<p>{outros} · <a href="/temas/">todos os temas</a> · <a href="/blog/">blog completo</a></p>')
-        pagina(modelo, f'temas/{s}', tit(f'{n}: todos os artigos'), f'{n}: todos os artigos', (f'Artigos reunidos em uma só página. {intro}'[:152].rsplit(' ', 1)[0]).rstrip('.,:;') + '.', corpo, [('Início', '/'), ('Temas', '/temas/'), (n, f'/temas/{s}/')])
+        pagina(modelo, f'temas/{s}', tit(f'{n}: todos os artigos'), f'{n}: todos os artigos', intro, corpo, [('Início', '/'), ('Temas', '/temas/'), (n, f'/temas/{s}/')])
     lista = '\n'.join(f'<div class="post-item tema-item"><h3><a href="/temas/{s}/">{e(NOME[s][0])}</a></h3><p>{e(NOME[s][1])}</p></div>' for s, v in G.items())
     pagina(modelo, 'temas', tit('Artigos organizados por tema'), 'Todos os artigos, organizados por tema', f'Os artigos deste site sobre {ASSUNTO}, reunidos por tema para facilitar a leitura.',
            f'<p>Para facilitar a leitura, os artigos técnicos deste site sobre {ASSUNTO} estão agrupados por tema. Escolha o que tem relação com o seu processo.</p>\n{lista}\n<p><a href="/blog/">Ver o blog completo, por data</a></p>', [('Início', '/'), ('Temas', '/temas/')])
@@ -133,7 +146,7 @@ def main():
     sm = open('sitemap.xml', encoding='utf-8').read()
     for u in ['temas'] + [f'temas/{s}' for s in G]:
         loc = f'https://{DOM}/{u}/'
-        if loc not in sm: sm = sm.replace('</urlset>', f'<url><loc>{loc}</loc><lastmod>{HOJE}</lastmod></url>\n</urlset>')
+        if loc not in sm: sm = sm.replace('</urlset>', f'<url><loc>{loc}</loc><lastmod>{data_da_pagina(u)}</lastmod></url>\n</urlset>')
     open('sitemap.xml', 'w', encoding='utf-8').write(sm)
     print('temas:', {s: len(v) for s, v in G.items()}, '| artigos com link de tema atualizado:', n_art, '| links no texto:', n_lk)
 if __name__ == '__main__':

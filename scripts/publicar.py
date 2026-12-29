@@ -114,6 +114,13 @@ with open("sitemap.xml","w",encoding="utf-8") as f:
     for p in posts:
         if NOINDEX_ESTADOS.match(p['slug']) and p['slug'] not in ESTADOS_LIBERADOS: continue
         f.write(f"  <url><loc>{DOM}/blog/{p['slug']}/</loc><lastmod>{p['iso']}</lastmod></url>\n")
+    # histórias (web stories): sem isto, a publicação diária tirava as histórias do mapa (29/12/2026)
+    for h in sorted(glob.glob("web-stories/*/index.html")):
+        txt = open(h, encoding="utf-8").read()
+        if "noindex" in txt: continue
+        d = re.search(r'"dateModified": ?"(\d{4}-\d{2}-\d{2})', txt)
+        lm = f"<lastmod>{d.group(1)}</lastmod>" if d else ""
+        f.write(f"  <url><loc>{DOM}/{h[:-len('index.html')]}</loc>{lm}</url>\n")
     f.write("</urlset>\n")
 
 print("Publicado:", slug, "em", data_ext, "| restam na fila:", len(fila)-1)
