@@ -91,7 +91,7 @@
 },
 "a-crianca-falou-de-um-personagem-de-desenho-no-depoimento-especial": {
 "data": "2027-01-02",
-"leitor": "leitura C 02/01/2027",
+"leitor": "segundo leitor 2027-01-02",
 "marca": "0f52de7300cb0389"
 },
 "a-crianca-ficou-andando-pela-sala-no-depoimento-especial-o-que-isso-di": {
@@ -133,6 +133,11 @@
 "data": "2026-12-29",
 "leitor": "leitor 2-P3",
 "marca": "00e8bf53b82e86ea"
+},
+"a-crianca-nao-soube-dizer-quantas-vezes-no-depoimento-especial": {
+"data": "2027-01-02",
+"leitor": "segundo leitor 2027-01-02",
+"marca": "a73aa12cde2989d5"
 },
 "a-crianca-olhava-para-a-porta-no-depoimento-especial-o-que-isso-quer-d": {
 "data": "2027-01-01",
