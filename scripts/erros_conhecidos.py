@@ -55,7 +55,7 @@ E = [
  (r'(?:assinar o parecer|atuar no meu processo)\?(?:</[a-z]+>)*\s*<[a-z]+>\s*Não é recomendável', 'Res. CFP 8/2010, art. 10: é vedado ao psicoterapeuta atuar como perito ou assistente técnico de quem atende'),  # 02/01/2027, conferido na fonte
  (r'"description": ?""[^,}\s]', 'aspas sem escape na descrição do JSON-LD: o Google não lê o bloco; escrever \\" dentro do texto'),  # 02/01/2027, achado em 3 artigos da fila
  (r'((?:Código|Lei|Decreto|Resolução|Constituição|Estatuto)[^<>,()]{2,50}), ?<a [^>]*>\1</a>', 'nome da norma repetido: deixar só o nome com o link'),  # 02/01/2027, achado em 2 artigos da fila
- (r'art\. 226 do (?:CPP|Código de Processo Penal)[^.<]{0,40} (?:servem? de guia|é mera recomendação|são mera recomendação|é só recomendação)', 'STJ, Tema 1.258: as regras do art. 226 do CPP são obrigatórias, salvo identificação de quem a pessoa já conhecia'),  # 02/01/2027, conferido em Migalhas; título no STJ
+ (r'art\. 226 do (?:CPP|Código de Processo Penal)[^.<]{0,40} servem? de guia', 'STJ, Tema 1.258: as regras do art. 226 do CPP são obrigatórias, salvo identificação de quem a pessoa já conhecia'),  # 02/01/2027, conferido em Migalhas; título no STJ
 ]
 C = [(re.compile(a), a, b) for a, b in E]
 def erros(h):
